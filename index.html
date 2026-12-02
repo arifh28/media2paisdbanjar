@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pembelajaran PAI SD - Tim KKG PAI Kota Banjar</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Phosphor Icons (9.000+ Ikon Ringan - Duotone & Fill) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Global Style -->
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ================= HERO BANNER DENGAN EFEK GLOWING & ANIMASI ================= */
+        .hero-banner {
+            background: linear-gradient(130deg, #064e3b 0%, #047857 50%, #059669 85%, #d97706 130%);
+            border-radius: 22px;
+            padding: 2rem 1.5rem 0 1.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 14px 32px rgba(6, 78, 59, 0.25),
+                0 0 28px rgba(245, 158, 11, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        @media (min-width: 992px) {
+            .hero-banner { padding: 2.75rem 3rem 0 3rem; }
+        }
+
+        /* Orb Cahaya Glowing Animasi 1 (Kuning Emas) */
+        .glow-orb-gold {
+            position: absolute;
+            top: -60px;
+            right: 12%;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.42) 0%, rgba(251, 191, 36, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulseGlowGold 6s ease-in-out infinite alternate;
+        }
+
+        /* Orb Cahaya Glowing Animasi 2 (Hijau Zamrud Terang) */
+        .glow-orb-emerald {
+            position: absolute;
+            bottom: -80px;
+            left: -40px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.35) 0%, rgba(52, 211, 153, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulseGlowEmerald 7s ease-in-out infinite alternate;
+        }
+
+        /* Kilau Cahaya Bergerak (Shimmer Sweep) */
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.08),
+                rgba(253, 224, 71, 0.12),
+                transparent
+            );
+            transform: skewX(-20deg);
+            animation: shimmerSweep 8s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulseGlowGold {
+            0% { transform: scale(0.9) translate(0, 0); opacity: 0.65; }
+            100% { transform: scale(1.25) translate(-20px, 15px); opacity: 1; }
+        }
+
+        @keyframes pulseGlowEmerald {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+            100% { transform: scale(1.3) translate(25px, -15px); opacity: 0.95; }
+        }
+
+        @keyframes shimmerSweep {
+            0% { left: -100%; }
+            45%, 100% { left: 160%; }
+        }
+
+        .hero-badge-glow {
+            background: rgba(251, 191, 36, 0.2);
+            border: 1px solid rgba(253, 224, 71, 0.6);
+            color: #fef08a;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(6, 78, 59, 0.35);
+        }
+
+        /* Kotak Pencarian dengan Efek Fokus Glowing */
+        .search-wrapper {
+            position: relative;
+            max-width: 560px;
+            z-index: 20;
+        }
+
+        .search-input-group {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 0.45rem 0.65rem;
+            box-shadow: 0 8px 24px rgba(6, 78, 59, 0.22);
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            transition: all 0.25s ease;
+        }
+
+        .search-input-group:focus-within {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.32), 0 10px 25px rgba(6, 78, 59, 0.25);
+        }
+
+        .search-input-group input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: transparent;
+        }
+
+        .search-results-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(6, 78, 59, 0.22);
+            border: 1px solid var(--emerald-soft);
+            max-height: 280px;
+            overflow-y: auto;
+            z-index: 1050;
+            color: var(--text-dark);
+        }
+
+        .search-item {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .search-item:hover { background: #ecfdf5; }
+
+        /* Area 2 Maskot Siswa dengan Animasi Melayang Halus */
+        .mascots-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .mascot-svg {
+            width: 118px;
+            height: auto;
+            filter: drop-shadow(0 8px 16px rgba(6, 78, 59, 0.32));
+            animation: floatMascot 4s ease-in-out infinite;
+        }
+
+        .mascot-svg:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatMascot {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @media (min-width: 992px) {
+            .mascot-svg { width: 158px; }
+            .mascots-container {
+                margin-top: 0;
+                justify-content: flex-end;
+            }
+        }
+
+        /* ================= KARTU KELAS (FOTO + GRADASI HIJAU-KUNING VARIATIF) ================= */
+        .class-card {
+            position: relative;
+            height: 168px;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.25rem;
+            color: white;
+            box-shadow: 0 6px 18px rgba(6, 78, 59, 0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+        }
+
+        @media (min-width: 992px) {
+            .class-card {
+                height: 198px;
+                padding: 1.5rem;
+            }
+        }
+
+        .class-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(5, 150, 105, 0.22), 0 0 18px rgba(245, 158, 11, 0.25);
+        }
+
+        .class-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transition: transform 0.45s ease;
+        }
+
+        .class-card:hover .class-bg-img { transform: scale(1.07); }
+
+        .class-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        /* 6 Variasi Gradasi Nuansa Hijau, Emas, Kuning & Zaitun */
+        .grad-kelas-1 { background: linear-gradient(135deg, rgba(5, 150, 105, 0.92), rgba(52, 211, 153, 0.74)); }
+        .grad-kelas-2 { background: linear-gradient(135deg, rgba(217, 119, 6, 0.92), rgba(251, 191, 36, 0.76)); }
+        .grad-kelas-3 { background: linear-gradient(135deg, rgba(4, 120, 87, 0.92), rgba(163, 230, 53, 0.74)); }
+        .grad-kelas-4 { background: linear-gradient(135deg, rgba(13, 148, 136, 0.92), rgba(250, 204, 21, 0.74)); }
+        .grad-kelas-5 { background: linear-gradient(135deg, rgba(22, 163, 74, 0.92), rgba(74, 222, 128, 0.74)); }
+        .grad-kelas-6 { background: linear-gradient(135deg, rgba(6, 95, 70, 0.94), rgba(245, 158, 11, 0.78)); }
+
+        .class-card-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .fase-pill {
+            background: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(6px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: fit-content;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .class-number-watermark {
+            position: absolute;
+            right: 12px;
+            bottom: -10px;
+            font-size: 4.8rem;
+            font-weight: 800;
+            opacity: 0.2;
+            z-index: 2;
+            line-height: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. HEADER & NAVIGASI ATAS (IFP MENU) ================= -->
+    <nav class="top-navbar py-2">
+        <div class="container d-flex align-items-center justify-content-between">
+            <!-- Brand / Logo -->
+            <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                <div class="brand-logo">
+                    <i class="ph-duotone ph-mosque"></i>
+                </div>
+                <div>
+                    <span class="fw-bold d-block lh-1 text-dark" style="font-size: 1.05rem;">PAI Digital SD</span>
+                    <small class="fw-semibold" style="font-size: 0.75rem; color: var(--emerald-primary);">KKG PAI Kota Banjar</small>
+                </div>
+            </a>
+
+            <!-- Menu Khusus Layar Besar / IFP (Tautan Halaman Terpisah) -->
+            <div class="d-none d-lg-flex align-items-center gap-2">
+                <a href="index.html" class="ifp-nav-link active">
+                    <i class="ph-duotone ph-house-line"></i> Beranda
+                </a>
+                <a href="buku.html" class="ifp-nav-link">
+                    <i class="ph-duotone ph-file-pdf"></i> Buku PDF
+                </a>
+                <a href="lkpd.html" class="ifp-nav-link">
+                    <i class="ph-duotone ph-note-pencil"></i> LKPD
+                </a>
+                <a href="games.html" class="ifp-nav-link">
+                    <i class="ph-duotone ph-game-controller"></i> Game
+                </a>
+            </div>
+
+            <!-- Badge Mode Perangkat -->
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge rounded-pill px-3 py-2 d-none d-lg-inline-flex align-items-center gap-1" style="background: var(--gold-soft); color: #92400e; border: 1px solid #fcd34d;">
+                    <i class="ph-bold ph-chalkboard-teacher fs-6"></i> Mode Layar IFP
+                </span>
+                <span class="badge rounded-pill px-3 py-2 d-inline-flex d-lg-none align-items-center gap-1" style="background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid #6ee7b7;">
+                    <i class="ph-bold ph-device-mobile fs-6"></i> Versi Android
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="container mt-3 mt-lg-4">
+
+        <!-- 2. HERO BANNER GLOWING (JUDUL, SUBJUDUL, PENCARIAN & 2 MASKOT) -->
+        <section class="hero-banner mb-4 mb-lg-5">
+            <!-- Efek Cahaya Glowing Bergerak -->
+            <div class="glow-orb-gold"></div>
+            <div class="glow-orb-emerald"></div>
+
+            <div class="row align-items-end position-relative" style="z-index: 5;">
+                <!-- Kolom Kiri -->
+                <div class="col-lg-7 pb-3 pb-lg-5">
+                    <span class="badge hero-badge-glow fw-bold px-3 py-2 rounded-pill mb-3 d-inline-flex align-items-center gap-1">
+                        <i class="ph-fill ph-sparkle text-warning"></i> Kurikulum Merdeka • Kelas 1 – 6
+                    </span>
+                    <h1 class="hero-title h2 display-6 mb-2">
+                        Belajar Pendidikan Agama Islam Jadi Lebih Seru!
+                    </h1>
+                    <p class="mb-4 opacity-95" style="font-size: 0.98rem;">
+                        Akses materi interaktif, buku paket digital, LKPD, dan game edukasi untuk pembelajaran di kelas maupun mandiri di rumah.
+                    </p>
+
+                    <!-- Kotak Pencarian dari materi.json -->
+                    <div class="search-wrapper">
+                        <div class="search-input-group">
+                            <i class="ph-duotone ph-magnifying-glass fs-4 ms-2" style="color: var(--emerald-primary);"></i>
+                            <input type="text" id="searchMateriInput" placeholder="Cari bab materi, surat pendek, kisah nabi, atau game..." autocomplete="off">
+                            <button class="btn btn-sm btn-light rounded-3 text-muted d-none" id="clearSearchBtn" onclick="clearSearch()">
+                                <i class="ph-bold ph-x fs-5"></i>
+                            </button>
+                        </div>
+                        <div id="searchResultsBox" class="search-results-dropdown d-none"></div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: 2 Maskot Siswa Muslim -->
+                <div class="col-lg-5">
+                    <div class="mascots-container">
+                        <!-- Maskot 1: Siswa Putra Berpeci -->
+                        <svg class="mascot-svg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Maskot Siswa Putra">
+                            <path d="M45 210C45 168 62 148 90 148C118 148 135 168 135 210H45Z" fill="#FFFFFF"/>
+                            <path d="M72 148L90 175L108 148" fill="#E2E8F0"/>
+                            <path d="M86 156H94L97 195L90 203L83 195L86 156Z" fill="#DC2626"/>
+                            <rect x="80" y="130" width="20" height="22" rx="8" fill="#FDBA74"/>
+                            <circle cx="90" cy="95" r="42" fill="#FED7AA"/>
+                            <circle cx="48" cy="98" r="8" fill="#FDBA74"/>
+                            <circle cx="132" cy="98" r="8" fill="#FDBA74"/>
+                            <path d="M48 75C48 52 65 40 90 40C115 40 132 52 132 75H48Z" fill="#1E293B"/>
+                            <rect x="48" y="68" width="84" height="8" rx="3" fill="#0F172A"/>
+                            <circle cx="75" cy="94" r="5" fill="#1E293B"/>
+                            <circle cx="105" cy="94" r="5" fill="#1E293B"/>
+                            <circle cx="77" cy="92" r="1.8" fill="#FFFFFF"/>
+                            <circle cx="107" cy="92" r="1.8" fill="#FFFFFF"/>
+                            <path d="M78 112C82 119 98 119 102 112" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round"/>
+                            <circle cx="144" cy="145" r="13" fill="#FED7AA"/>
+                        </svg>
+
+                        <!-- Maskot 2: Siswi Putri Berkerudung -->
+                        <svg class="mascot-svg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Maskot Siswi Putri">
+                            <path d="M42 105C42 62 63 38 90 38C117 38 138 62 138 105L146 210H34L42 105Z" fill="#FEFCE8"/>
+                            <path d="M42 105C42 62 63 38 90 38C117 38 138 62 138 105" stroke="#FDE047" stroke-width="3"/>
+                            <circle cx="90" cy="96" r="36" fill="#FED7AA"/>
+                            <path d="M55 86C58 66 72 56 90 56C108 56 122 66 125 86C114 76 66 76 55 86Z" fill="#059669"/>
+                            <circle cx="77" cy="96" r="4.8" fill="#1E293B"/>
+                            <circle cx="103" cy="96" r="4.8" fill="#1E293B"/>
+                            <circle cx="78.5" cy="94.5" r="1.6" fill="#FFFFFF"/>
+                            <circle cx="104.5" cy="94.5" r="1.6" fill="#FFFFFF"/>
+                            <circle cx="68" cy="105" r="5" fill="#FDA4AF" opacity="0.6"/>
+                            <circle cx="112" cy="105" r="5" fill="#FDA4AF" opacity="0.6"/>
+                            <path d="M80 112C84 118 96 118 100 112" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round"/>
+                            <circle cx="90" cy="144" r="7" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KARTU JENJANG KELAS (1 - 6) -->
+        <section id="mainViewArea">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                        <i class="ph-duotone ph-graduation-cap fs-4" style="color: var(--emerald-primary);"></i>
+                        <span>Pilih Jenjang Kelas</span>
+                    </h2>
+                    <p class="small text-muted mb-0">Ketuk kartu kelas untuk membuka Materi, Buku PDF, LKPD & Game</p>
+                </div>
+                <span class="badge bg-white text-dark border px-3 py-2 rounded-pill shadow-sm d-none d-sm-inline-flex align-items-center gap-1">
+                    <i class="ph-fill ph-check-circle text-success"></i> 6 Jenjang Tersedia
+                </span>
+            </div>
+
+            <div class="row g-3 g-lg-4" id="kelasCardsGrid"></div>
+        </section>
+
+    </main>
+
+    <!-- ================= 4. FOOTER COPYRIGHT 2027 ================= -->
+    <footer class="app-footer">
+        <div class="container text-center">
+            <p class="fw-semibold text-dark mb-1">
+                &copy; 2027 Tim KKG PAI SD Kota Banjar. Hak Cipta Dilindungi.
+            </p>
+            <p class="small text-muted mb-0">
+                Media Pembelajaran Digital Pendidikan Agama Islam & Budi Pekerti Sekolah Dasar
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= 5. BOTTOM NAVIGATION BAR (KHUSUS HANDPHONE / ANDROID) ================= -->
+    <nav class="mobile-bottom-nav d-lg-none">
+        <div class="container-fluid">
+            <div class="row g-1 text-center">
+                <div class="col">
+                    <a href="index.html" class="bottom-nav-item active">
+                        <i class="ph-duotone ph-house-line"></i>
+                        <span>Beranda</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="buku.html" class="bottom-nav-item">
+                        <i class="ph-duotone ph-file-pdf"></i>
+                        <span>Buku</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="lkpd.html" class="bottom-nav-item">
+                        <i class="ph-duotone ph-note-pencil"></i>
+                        <span>LKPD</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="games.html" class="bottom-nav-item">
+                        <i class="ph-duotone ph-game-controller"></i>
+                        <span>Game</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= SCRIPT DATA, PENCARIAN & TRACKER SUPABASE ================= -->
+    <script src="assets/tracker.js"></script>
+    <script>
+        const daftarKelas = [
+            {
+                kelas: 1,
+                fase: "Fase A",
+                tema: "Pondasi Iman & Huruf Hijaiah",
+                gradasiClass: "grad-kelas-1",
+                bgImage: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=75"
+            },
+            {
+                kelas: 2,
+                fase: "Fase A",
+                tema: "Akhlak Terpuji & Salat Fardu",
+                gradasiClass: "grad-kelas-2",
+                bgImage: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=75"
+            },
+            {
+                kelas: 3,
+                fase: "Fase B",
+                tema: "Kisah Keteladanan & Puasa",
+                gradasiClass: "grad-kelas-3",
+                bgImage: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=75"
+            },
+            {
+                kelas: 4,
+                fase: "Fase B",
+                tema: "Asmaulhusna & Zakat Fitrah",
+                gradasiClass: "grad-kelas-4",
+                bgImage: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=75"
+            },
+            {
+                kelas: 5,
+                fase: "Fase C",
+                tema: "Hidup Damai & Ibadah Haji",
+                gradasiClass: "grad-kelas-5",
+                bgImage: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=75"
+            },
+            {
+                kelas: 6,
+                fase: "Fase C",
+                tema: "Halal-Haram & Khulafaurasyidin",
+                gradasiClass: "grad-kelas-6",
+                bgImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=75"
+            }
+        ];
+
+        let dataMateriJSON = [
+            { id: "k1-m1", kelas: 1, kategori: "Materi", judul: "Bab 1: Aku Cinta Al-Qur'an (Huruf Hijaiah)", url: "materi.html?kelas=1&bab=1" },
+            { id: "k1-g1", kelas: 1, kategori: "Game", judul: "Tebak Suara Huruf Hijaiah", url: "games.html?kelas=1" },
+            { id: "k2-m1", kelas: 2, kategori: "Materi", judul: "Bab 2: Mari Mengenal Allah lewat Asmaulhusna", url: "materi.html?kelas=2&bab=2" },
+            { id: "k3-b1", kelas: 3, kategori: "Buku PDF", judul: "Buku Siswa PAI Kelas 3 Kurikulum Merdeka", url: "buku.html?kelas=3" },
+            { id: "k4-l1", kelas: 4, kategori: "LKPD", judul: "LKPD Interaktif: Ketentuan Salat Jumat & Duha", url: "lkpd.html?kelas=4" },
+            { id: "k5-m1", kelas: 5, kategori: "Materi", judul: "Bab 1: Menyayangi Anak Yatim (Q.S. Al-Ma'un)", url: "materi.html?kelas=5&bab=1" },
+            { id: "k6-g1", kelas: 6, kategori: "Game", judul: "Kuis Cepat Hukum Bacaan Mim Sukun & Tajwid", url: "games.html?kelas=6" }
+        ];
+
+        async function loadMateriJSON() {
+            try {
+                const response = await fetch('materi.json');
+                if (response.ok) dataMateriJSON = await response.json();
+            } catch (err) {
+                console.info("Menggunakan data cadangan lokal sebelum materi.json dihubungkan.");
+            }
+        }
+
+        function renderKelasCards() {
+            const grid = document.getElementById('kelasCardsGrid');
+            grid.innerHTML = daftarKelas.map(item => `
+                <div class="col-6 col-md-4">
+                    <div class="class-card" onclick="bukaKelas(${item.kelas})">
+                        <img src="${item.bgImage}" alt="Ruang Kelas ${item.kelas}" class="class-bg-img" loading="lazy">
+                        <div class="class-overlay ${item.gradasiClass}"></div>
+                        <span class="class-number-watermark">${item.kelas}</span>
+                        
+                        <div class="class-card-content">
+                            <span class="fase-pill">${item.fase}</span>
+                            <div>
+                                <h3 class="h4 fw-extrabold mb-1">Kelas ${item.kelas}</h3>
+                                <p class="small mb-0 opacity-95 text-truncate">${item.tema}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const searchInput = document.getElementById('searchMateriInput');
+        const resultsBox = document.getElementById('searchResultsBox');
+        const clearBtn = document.getElementById('clearSearchBtn');
+
+        searchInput.addEventListener('input', function() {
+            const keyword = this.value.trim().toLowerCase();
+            if (keyword.length === 0) {
+                resultsBox.classList.add('d-none');
+                clearBtn.classList.add('d-none');
+                return;
+            }
+
+            clearBtn.classList.remove('d-none');
+            const hasil = dataMateriJSON.filter(item => 
+                item.judul.toLowerCase().includes(keyword) || 
+                item.kategori.toLowerCase().includes(keyword) ||
+                (`kelas ${item.kelas}`).includes(keyword)
+            );
+
+            if (hasil.length === 0) {
+                resultsBox.innerHTML = `
+                    <div class="p-3 text-center text-muted small">
+                        <i class="ph-duotone ph-magnifying-glass fs-3 d-block mb-1"></i>
+                        Materi "${this.value}" tidak ditemukan.
+                    </div>
+                `;
+            } else {
+                resultsBox.innerHTML = hasil.map(item => `
+                    <div class="search-item d-flex justify-content-between align-items-center" onclick="pilihHasilCari('${item.id}', ${item.kelas}, '${item.url}')">
+                        <div>
+                            <span class="badge bg-success-subtle text-success me-1">Kelas ${item.kelas}</span>
+                            <span class="badge bg-warning-subtle text-dark border border-warning-subtle">${item.kategori}</span>
+                            <div class="fw-semibold small mt-1">${item.judul}</div>
+                        </div>
+                        <i class="ph-bold ph-arrow-right fs-5 text-success"></i>
+                    </div>
+                `).join('');
+            }
+            resultsBox.classList.remove('d-none');
+        });
+
+        function clearSearch() {
+            searchInput.value = '';
+            resultsBox.classList.add('d-none');
+            clearBtn.classList.add('d-none');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-wrapper')) resultsBox.classList.add('d-none');
+        });
+
+        function bukaKelas(kelas) {
+            if (typeof trackClick === 'function') {
+                trackClick(`card-kelas-${kelas}`, kelas);
+            }
+            window.location.href = `materi.html?kelas=${kelas}`;
+        }
+
+        function pilihHasilCari(itemId, kelas, url) {
+            if (typeof trackClick === 'function') {
+                trackClick(itemId, kelas);
+            }
+            clearSearch();
+            if (url && url !== '#') {
+                window.location.href = url;
+            }
+        }
+
+        loadMateriJSON();
+        renderKelasCards();
+    </script>
+</body>
+</html>

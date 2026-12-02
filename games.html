@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Game Edukasi PAI SD - KKG PAI Kota Banjar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR ATAS (MENU IFP) -->
+    <nav class="top-navbar py-2">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                <div class="brand-logo"><i class="ph-duotone ph-mosque"></i></div>
+                <div>
+                    <span class="fw-bold d-block lh-1 text-dark" style="font-size: 1.05rem;">PAI Digital SD</span>
+                    <small class="fw-semibold" style="font-size: 0.75rem; color: var(--emerald-primary);">KKG PAI Kota Banjar</small>
+                </div>
+            </a>
+
+            <div class="d-none d-lg-flex align-items-center gap-2">
+                <a href="index.html" class="ifp-nav-link"><i class="ph-duotone ph-house-line"></i> Beranda</a>
+                <a href="buku.html" class="ifp-nav-link"><i class="ph-duotone ph-file-pdf"></i> Buku PDF</a>
+                <a href="lkpd.html" class="ifp-nav-link"><i class="ph-duotone ph-note-pencil"></i> LKPD</a>
+                <a href="games.html" class="ifp-nav-link active"><i class="ph-duotone ph-game-controller"></i> Game</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container mt-3 mt-lg-4">
+        <div class="subpage-header mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" style="background: linear-gradient(120deg, #065f46, #059669, #eab308);">
+            <div>
+                <span class="badge bg-warning text-dark fw-bold mb-1">Belajar Sambil Bermain</span>
+                <h1 class="h4 fw-bold mb-1">Arena Game Edukasi PAI</h1>
+                <p class="small mb-0 opacity-95">Mendukung duel layar sentuh 2 siswa di papan IFP maupun permainan mandiri di HP Android.</p>
+            </div>
+            <i class="ph-duotone ph-trophy d-none d-md-block" style="font-size: 3.5rem; color: #fef08a;"></i>
+        </div>
+
+        <!-- Filter Kelas -->
+        <div class="kelas-filter-scroll mb-4">
+            <button class="btn-filter-kelas active" onclick="filterGame(0, this)">Semua Game</button>
+            <button class="btn-filter-kelas" onclick="filterGame(1, this)">Kelas 1</button>
+            <button class="btn-filter-kelas" onclick="filterGame(2, this)">Kelas 2</button>
+            <button class="btn-filter-kelas" onclick="filterGame(3, this)">Kelas 3</button>
+            <button class="btn-filter-kelas" onclick="filterGame(4, this)">Kelas 4</button>
+            <button class="btn-filter-kelas" onclick="filterGame(5, this)">Kelas 5</button>
+            <button class="btn-filter-kelas" onclick="filterGame(6, this)">Kelas 6</button>
+        </div>
+
+        <!-- Grid Game -->
+        <div class="row g-3 g-lg-4" id="gamesGrid"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="container text-center">
+            <p class="fw-semibold text-dark mb-1">&copy; 2027 Tim KKG PAI SD Kota Banjar. Hak Cipta Dilindungi.</p>
+            <p class="small text-muted mb-0">Media Pembelajaran Digital Pendidikan Agama Islam & Budi Pekerti Sekolah Dasar</p>
+        </div>
+    </footer>
+
+    <!-- BOTTOM NAV (KHUSUS HP) -->
+    <nav class="mobile-bottom-nav d-lg-none">
+        <div class="container-fluid">
+            <div class="row g-1 text-center">
+                <div class="col"><a href="index.html" class="bottom-nav-item"><i class="ph-duotone ph-house-line"></i><span>Beranda</span></a></div>
+                <div class="col"><a href="buku.html" class="bottom-nav-item"><i class="ph-duotone ph-file-pdf"></i><span>Buku</span></a></div>
+                <div class="col"><a href="lkpd.html" class="bottom-nav-item"><i class="ph-duotone ph-note-pencil"></i><span>LKPD</span></a></div>
+                <div class="col"><a href="games.html" class="bottom-nav-item active"><i class="ph-duotone ph-game-controller"></i><span>Game</span></a></div>
+            </div>
+        </div>
+    </nav>
+
+    <script src="assets/tracker.js"></script>
+    <script>
+        const daftarGames = [
+            { id: "game-hijaiah-k1", kelas: 1, mode: "Duel IFP & Solo", ikon: "ph-speaker-high", judul: "Tebak Suara Huruf Hijaiah", deskripsi: "Dengarkan pelafalan huruf dan sentuh kartu huruf yang tepat secepat mungkin.", url: "games/tebak-hijaiah.html" },
+            { id: "game-wudu-k2", kelas: 2, mode: "Solo / Kelas", ikon: "ph-drop", judul: "Urutkan Gerakan Wudu", deskripsi: "Susun kartu rukun dan sunah wudu dari awal hingga doa setelah wudu.", url: "games/urut-wudu.html" },
+            { id: "game-asmaulhusna-k4", kelas: 4, mode: "Duel 2 Pemain IFP", ikon: "ph-users-three", judul: "Adu Cepat Arti Asmaulhusna", deskripsi: "Dua siswa berlomba di layar IFP memasangkan Asmaulhusna dengan artinya.", url: "games/duel-asmaulhusna.html" },
+            { id: "game-tajwid-k5", kelas: 5, mode: "Duel IFP & Solo", ikon: "ph-book-bookmark", judul: "Detektif Hukum Mim Sukun", deskripsi: "Identifikasi bacaan Ikhfa Syafawi, Idgham Mimi, dan Izhar Syafawi dalam ayat.", url: "games/detektif-tajwid.html" },
+            { id: "game-sejarah-k6", kelas: 6, mode: "Kuis Petualangan", ikon: "ph-compass", judul: "Jejak Teladan Khulafaurasyidin", deskripsi: "Jawab tantangan kisah kepemimpinan Abu Bakar hingga Ali bin Abi Thalib.", url: "games/jejak-khalifah.html" }
+        ];
+
+        function renderGames(filterKelas = 0) {
+            const grid = document.getElementById('gamesGrid');
+            const data = filterKelas === 0 ? daftarGames : daftarGames.filter(g => g.kelas === filterKelas);
+
+            grid.innerHTML = data.map(game => `
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="item-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-success-subtle text-success fw-bold">Kelas ${game.kelas}</span>
+                                <span class="badge bg-warning-subtle text-dark border border-warning-subtle">
+                                    <i class="ph-fill ph-sparkle text-warning"></i> ${game.mode}
+                                </span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="p-3 rounded-4 text-white" style="background: linear-gradient(135deg, var(--emerald-primary), var(--gold-primary));">
+                                    <i class="ph-duotone ${game.ikon} fs-2"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-0">${game.judul}</h3>
+                            </div>
+                            <p class="small text-muted mb-3">${game.deskripsi}</p>
+                        </div>
+                        <a href="${game.url}" onclick="trackClick('${game.id}', ${game.kelas})" 
+                           class="btn btn-warning text-dark fw-bold btn-sm w-100 rounded-3 py-2 shadow-sm">
+                            <i class="ph-fill ph-play-circle fs-5 align-middle"></i> Mulai Mainkan
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGame(kelas, btnEl) {
+            document.querySelectorAll('.btn-filter-kelas').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderGames(kelas);
+        }
+
+        renderGames();
+    </script>
+</body>
+</html>

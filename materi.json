@@ -1,0 +1,23 @@
+[
+  {
+    "id": "k1-bab1",
+    "kelas": 1,
+    "kategori": "Materi",
+    "judul": "Bab 1: Aku Cinta Al-Qur'an (Huruf Hijaiah & Q.S. Al-Fatihah)",
+    "file": "materi/kelas1-bab1.html"
+  },
+  {
+    "id": "k2-buku-siswa",
+    "kelas": 2,
+    "kategori": "Buku PDF",
+    "judul": "Buku Siswa PAI & Budi Pekerti Kelas 2 SD",
+    "file": "assets/pdf/buku-siswa-k2.pdf"
+  },
+  {
+    "id": "k5-game-tajwid",
+    "kelas": 5,
+    "kategori": "Game",
+    "judul": "Tantangan Hukum Bacaan Mim Sukun",
+    "file": "games/tajwid-k5.html"
+  }
+]
