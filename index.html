@@ -7,22 +7,23 @@
     
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Phosphor Icons (9.000+ Ikon Ringan - Duotone & Fill) -->
+    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <!-- Global Style -->
     <link rel="stylesheet" href="assets/style.css">
 
     <style>
-        /* ================= HERO BANNER DENGAN EFEK GLOWING & ANIMASI ================= */
+        /* ================= HERO BANNER (OVERFLOW VISIBLE AGAR DROPDOWN SEARCH MUNCUL PENUH) ================= */
         .hero-banner {
             background: linear-gradient(130deg, #064e3b 0%, #047857 50%, #059669 85%, #d97706 130%);
             border-radius: 22px;
             padding: 2rem 1.5rem 0 1.5rem;
             color: white;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
+            z-index: 25;
             box-shadow: 
                 0 14px 32px rgba(6, 78, 59, 0.25),
                 0 0 28px rgba(245, 158, 11, 0.22);
@@ -33,6 +34,16 @@
             .hero-banner { padding: 2.75rem 3rem 0 3rem; }
         }
 
+        /* Pembungkus khusus efek glowing agar tetap terpotong rapi di sudut banner */
+        .hero-glow-fx {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
         .glow-orb-gold {
             position: absolute;
             top: -60px;
@@ -41,7 +52,6 @@
             height: 260px;
             background: radial-gradient(circle, rgba(251, 191, 36, 0.42) 0%, rgba(251, 191, 36, 0) 70%);
             border-radius: 50%;
-            pointer-events: none;
             animation: pulseGlowGold 6s ease-in-out infinite alternate;
         }
 
@@ -53,27 +63,19 @@
             height: 300px;
             background: radial-gradient(circle, rgba(52, 211, 153, 0.35) 0%, rgba(52, 211, 153, 0) 70%);
             border-radius: 50%;
-            pointer-events: none;
             animation: pulseGlowEmerald 7s ease-in-out infinite alternate;
         }
 
-        .hero-banner::after {
+        .hero-glow-fx::after {
             content: "";
             position: absolute;
             top: 0;
             left: -100%;
             width: 55%;
             height: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 255, 255, 0.08),
-                rgba(253, 224, 71, 0.12),
-                transparent
-            );
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), rgba(253, 224, 71, 0.12), transparent);
             transform: skewX(-20deg);
             animation: shimmerSweep 8s infinite;
-            pointer-events: none;
         }
 
         @keyframes pulseGlowGold {
@@ -109,7 +111,7 @@
         .search-wrapper {
             position: relative;
             max-width: 560px;
-            z-index: 20;
+            z-index: 40;
         }
 
         .search-input-group {
@@ -140,26 +142,27 @@
 
         .search-results-dropdown {
             position: absolute;
-            top: calc(100% + 8px);
+            top: calc(100% + 10px);
             left: 0;
             right: 0;
             background: #ffffff;
             border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(6, 78, 59, 0.22);
-            border: 1px solid var(--emerald-soft);
-            max-height: 280px;
+            box-shadow: 0 18px 40px rgba(6, 78, 59, 0.28);
+            border: 1.5px solid var(--emerald-soft);
+            max-height: 290px;
             overflow-y: auto;
-            z-index: 1050;
+            z-index: 1060;
             color: var(--text-dark);
         }
 
         .search-item {
-            padding: 0.75rem 1rem;
+            padding: 0.8rem 1rem;
             border-bottom: 1px solid #f1f5f9;
             cursor: pointer;
             transition: background 0.15s;
         }
 
+        .search-item:last-child { border-bottom: none; }
         .search-item:hover { background: #ecfdf5; }
 
         /* Area 2 Maskot Siswa */
@@ -180,9 +183,7 @@
             animation: floatMascot 4s ease-in-out infinite;
         }
 
-        .mascot-svg:nth-child(2) {
-            animation-delay: 1.5s;
-        }
+        .mascot-svg:nth-child(2) { animation-delay: 1.5s; }
 
         @keyframes floatMascot {
             0%, 100% { transform: translateY(0px); }
@@ -191,10 +192,7 @@
 
         @media (min-width: 992px) {
             .mascot-svg { width: 158px; }
-            .mascots-container {
-                margin-top: 0;
-                justify-content: flex-end;
-            }
+            .mascots-container { margin-top: 0; justify-content: flex-end; }
         }
 
         /* ================= KARTU KELAS ================= */
@@ -215,10 +213,7 @@
         }
 
         @media (min-width: 992px) {
-            .class-card {
-                height: 198px;
-                padding: 1.5rem;
-            }
+            .class-card { height: 198px; padding: 1.5rem; }
         }
 
         .class-card:hover {
@@ -238,11 +233,7 @@
 
         .class-card:hover .class-bg-img { transform: scale(1.07); }
 
-        .class-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-        }
+        .class-overlay { position: absolute; inset: 0; z-index: 2; }
 
         .grad-kelas-1 { background: linear-gradient(135deg, rgba(5, 150, 105, 0.92), rgba(52, 211, 153, 0.74)); }
         .grad-kelas-2 { background: linear-gradient(135deg, rgba(217, 119, 6, 0.92), rgba(251, 191, 36, 0.76)); }
@@ -282,102 +273,30 @@
             line-height: 1;
             pointer-events: none;
         }
-
-        /* ================= STYLING MODAL LOGIN GURU ================= */
-        .login-modal-content {
-            border-radius: 22px;
-            border: none;
-            overflow: hidden;
-            box-shadow: 0 20px 45px rgba(6, 78, 59, 0.28);
-        }
-
-        .login-modal-header {
-            background: linear-gradient(135deg, #064e3b, #059669);
-            color: white;
-            padding: 1.5rem;
-            border-bottom: 3px solid var(--gold-bright);
-        }
-
-        .btn-login-nav {
-            background: linear-gradient(135deg, var(--emerald-primary), #047857);
-            color: white;
-            border: none;
-            font-weight: 600;
-            padding: 0.5rem 1.1rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
-            transition: all 0.2s ease;
-        }
-
-        .btn-login-nav:hover {
-            transform: translateY(-1px);
-            color: white;
-            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
-        }
     </style>
 </head>
 <body>
 
-    <!-- ================= 1. HEADER & NAVIGASI ATAS (IFP MENU + TOMBOL LOGIN) ================= -->
+    <!-- ================= 1. HEADER & NAVIGASI ATAS ================= -->
     <nav class="top-navbar py-2">
         <div class="container d-flex align-items-center justify-content-between">
-            <!-- Brand / Logo -->
             <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
-                <div class="brand-logo">
-                    <i class="ph-duotone ph-mosque"></i>
-                </div>
+                <div class="brand-logo"><i class="ph-duotone ph-mosque"></i></div>
                 <div>
                     <span class="fw-bold d-block lh-1 text-dark" style="font-size: 1.05rem;">PAI Digital SD</span>
                     <small class="fw-semibold" style="font-size: 0.75rem; color: var(--emerald-primary);">KKG PAI Kota Banjar</small>
                 </div>
             </a>
 
-            <!-- Menu Khusus Layar Besar / IFP -->
             <div class="d-none d-lg-flex align-items-center gap-2">
-                <a href="index.html" class="ifp-nav-link active">
-                    <i class="ph-duotone ph-house-line"></i> Beranda
-                </a>
-                <a href="buku.html" class="ifp-nav-link">
-                    <i class="ph-duotone ph-file-pdf"></i> Buku PDF
-                </a>
-                <a href="lkpd.html" class="ifp-nav-link">
-                    <i class="ph-duotone ph-note-pencil"></i> LKPD
-                </a>
-                <a href="games.html" class="ifp-nav-link">
-                    <i class="ph-duotone ph-game-controller"></i> Game
-                </a>
+                <a href="index.html" class="ifp-nav-link active"><i class="ph-duotone ph-house-line"></i> Beranda</a>
+                <a href="buku.html" class="ifp-nav-link"><i class="ph-duotone ph-file-pdf"></i> Buku PDF</a>
+                <a href="lkpd.html" class="ifp-nav-link"><i class="ph-duotone ph-note-pencil"></i> LKPD</a>
+                <a href="games.html" class="ifp-nav-link"><i class="ph-duotone ph-game-controller"></i> Game</a>
             </div>
 
-            <!-- Area Status Akun / Tombol Login Guru -->
-            <div class="d-flex align-items-center gap-2" id="authHeaderArea">
-                <!-- Kondisi Belum Login -->
-                <button type="button" id="btnOpenLoginModal" class="btn btn-login-nav d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalLoginGuru">
-                    <i class="ph-bold ph-sign-in fs-5"></i>
-                    <span>Login Guru</span>
-                </button>
-
-                <!-- Kondisi Sudah Login (Muncul otomatis via JS) -->
-                <div id="loggedInUserBox" class="dropdown d-none">
-                    <button class="btn btn-light border rounded-pill px-3 py-1.5 d-flex align-items-center gap-2 shadow-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border-color: var(--emerald-soft) !important;">
-                        <span class="badge bg-success rounded-circle p-1"><i class="ph-fill ph-crown text-warning"></i></span>
-                        <span class="fw-bold text-dark small text-truncate" style="max-width: 140px;" id="navGuruName">Nama Guru</span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2 mt-2" style="min-width: 230px;">
-                        <li class="px-3 py-2 border-bottom mb-1">
-                            <div class="fw-bold text-dark small" id="dropGuruName">Nama Lengkap</div>
-                            <div class="text-muted" style="font-size: 0.75rem;" id="dropGuruSekolah">SDN ...</div>
-                            <span class="badge bg-success-subtle text-success mt-1" style="font-size: 0.7rem;">
-                                <i class="ph-fill ph-check-circle"></i> Akses Penuh Aktif
-                            </span>
-                        </li>
-                        <li>
-                            <button class="dropdown-item rounded-3 text-danger fw-semibold small d-flex align-items-center gap-2 py-2" onclick="logoutGuru()">
-                                <i class="ph-bold ph-sign-out fs-5"></i> Keluar Akun
-                            </button>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+            <!-- Otomatis diisi oleh assets/auth.js -->
+            <div class="d-flex align-items-center gap-2" id="authHeaderArea"></div>
         </div>
     </nav>
 
@@ -386,11 +305,13 @@
 
         <!-- 2. HERO BANNER GLOWING -->
         <section class="hero-banner mb-4 mb-lg-5">
-            <div class="glow-orb-gold"></div>
-            <div class="glow-orb-emerald"></div>
+            <!-- Lapisan Efek Cahaya Glowing -->
+            <div class="hero-glow-fx">
+                <div class="glow-orb-gold"></div>
+                <div class="glow-orb-emerald"></div>
+            </div>
 
             <div class="row align-items-end position-relative" style="z-index: 5;">
-                <!-- Kolom Kiri -->
                 <div class="col-lg-7 pb-3 pb-lg-5">
                     <span class="badge hero-badge-glow fw-bold px-3 py-2 rounded-pill mb-3 d-inline-flex align-items-center gap-1">
                         <i class="ph-fill ph-sparkle text-warning"></i> Kurikulum Merdeka • Kelas 1 – 6
@@ -418,7 +339,6 @@
                 <!-- Kolom Kanan: 2 Maskot Siswa Muslim -->
                 <div class="col-lg-5">
                     <div class="mascots-container">
-                        <!-- Maskot 1: Siswa Putra -->
                         <svg class="mascot-svg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Maskot Siswa Putra">
                             <path d="M45 210C45 168 62 148 90 148C118 148 135 168 135 210H45Z" fill="#FFFFFF"/>
                             <path d="M72 148L90 175L108 148" fill="#E2E8F0"/>
@@ -437,7 +357,6 @@
                             <circle cx="144" cy="145" r="13" fill="#FED7AA"/>
                         </svg>
 
-                        <!-- Maskot 2: Siswi Putri -->
                         <svg class="mascot-svg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Maskot Siswi Putri">
                             <path d="M42 105C42 62 63 38 90 38C117 38 138 62 138 105L146 210H34L42 105Z" fill="#FEFCE8"/>
                             <path d="M42 105C42 62 63 38 90 38C117 38 138 62 138 105" stroke="#FDE047" stroke-width="3"/>
@@ -458,7 +377,7 @@
         </section>
 
         <!-- 3. KARTU JENJANG KELAS (1 - 6) -->
-        <section id="mainViewArea">
+        <section id="mainViewArea" style="position: relative; z-index: 10;">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
                     <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
@@ -477,110 +396,22 @@
 
     </main>
 
-    <!-- ================= 4. MODAL LOGIN GURU (TERHUBUNG KE API PHP) ================= -->
-    <div class="modal fade" id="modalLoginGuru" tabindex="-1" aria-labelledby="modalLoginGuruLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content login-modal-content">
-                <div class="login-modal-header d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="p-2 rounded-3 bg-white text-success fs-3 d-flex align-items-center justify-content-center">
-                            <i class="ph-duotone ph-chalkboard-teacher"></i>
-                        </div>
-                        <div>
-                            <h5 class="modal-title fw-bold mb-0" id="modalLoginGuruLabel">Login Akun Guru PAI</h5>
-                            <small class="opacity-90">Gunakan akun Administrasi KKG PAI Kota Banjar</small>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-
-                <div class="modal-body p-4">
-                    <!-- Alert Pesan Error / Info -->
-                    <div id="loginAlertBox" class="alert alert-danger d-none rounded-3 small py-2 px-3 d-flex align-items-center gap-2" role="alert">
-                        <i class="ph-fill ph-warning-circle fs-5 flex-shrink-0"></i>
-                        <span id="loginAlertText">NIP atau Password salah.</span>
-                    </div>
-
-                    <form id="formLoginGuru">
-                        <div class="mb-3">
-                            <label for="inputUsername" class="form-label fw-semibold small text-dark">NIP / Username</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0 text-muted">
-                                    <i class="ph-duotone ph-identification-card fs-5"></i>
-                                </span>
-                                <input type="text" class="form-control border-start-0 ps-1" id="inputUsername" placeholder="Masukkan NIP atau Username" required autocomplete="username">
-                            </div>
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="inputPassword" class="form-label fw-semibold small text-dark">Kata Sandi</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0 text-muted">
-                                    <i class="ph-duotone ph-lock-key fs-5"></i>
-                                </span>
-                                <input type="password" class="form-control border-start-0 border-end-0 ps-1" id="inputPassword" placeholder="Masukkan kata sandi" required autocomplete="current-password">
-                                <button class="btn btn-light border border-start-0 text-muted" type="button" id="togglePasswordBtn" title="Tampilkan/Sembunyikan Sandi">
-                                    <i class="ph ph-eye fs-5" id="eyeIcon"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <button type="submit" id="btnSubmitLogin" class="btn btn-success w-100 py-2.5 rounded-3 fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm" style="background: linear-gradient(135deg, var(--emerald-primary), #047857); border:none;">
-                            <i class="ph-bold ph-sign-in fs-5"></i>
-                            <span id="btnLoginText">Masuk Sekarang</span>
-                        </button>
-                    </form>
-
-                    <div class="mt-3 pt-3 border-top text-center">
-                        <p class="small text-muted mb-0">
-                            <i class="ph-fill ph-info text-warning"></i> Akses penuh terbuka otomatis bagi guru dengan status akun <strong>Aktif</strong> & <strong>Semester Berjalan</strong>.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= 5. FOOTER COPYRIGHT 2027 ================= -->
+    <!-- ================= 4. FOOTER COPYRIGHT 2027 ================= -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="fw-semibold text-dark mb-1">
-                &copy; 2027 Tim KKG PAI SD Kota Banjar. Hak Cipta Dilindungi.
-            </p>
-            <p class="small text-muted mb-0">
-                Media Pembelajaran Digital Pendidikan Agama Islam & Budi Pekerti Sekolah Dasar
-            </p>
+            <p class="fw-semibold text-dark mb-1">&copy; 2027 Tim KKG PAI SD Kota Banjar. Hak Cipta Dilindungi.</p>
+            <p class="small text-muted mb-0">Media Pembelajaran Digital Pendidikan Agama Islam & Budi Pekerti Sekolah Dasar</p>
         </div>
     </footer>
 
-    <!-- ================= 6. BOTTOM NAVIGATION BAR (KHUSUS HANDPHONE / ANDROID) ================= -->
+    <!-- ================= 5. BOTTOM NAVIGATION BAR ================= -->
     <nav class="mobile-bottom-nav d-lg-none">
         <div class="container-fluid">
             <div class="row g-1 text-center">
-                <div class="col">
-                    <a href="index.html" class="bottom-nav-item active">
-                        <i class="ph-duotone ph-house-line"></i>
-                        <span>Beranda</span>
-                    </a>
-                </div>
-                <div class="col">
-                    <a href="buku.html" class="bottom-nav-item">
-                        <i class="ph-duotone ph-file-pdf"></i>
-                        <span>Buku</span>
-                    </a>
-                </div>
-                <div class="col">
-                    <a href="lkpd.html" class="bottom-nav-item">
-                        <i class="ph-duotone ph-note-pencil"></i>
-                        <span>LKPD</span>
-                    </a>
-                </div>
-                <div class="col">
-                    <a href="games.html" class="bottom-nav-item">
-                        <i class="ph-duotone ph-game-controller"></i>
-                        <span>Game</span>
-                    </a>
-                </div>
+                <div class="col"><a href="index.html" class="bottom-nav-item active"><i class="ph-duotone ph-house-line"></i><span>Beranda</span></a></div>
+                <div class="col"><a href="buku.html" class="bottom-nav-item"><i class="ph-duotone ph-file-pdf"></i><span>Buku</span></a></div>
+                <div class="col"><a href="lkpd.html" class="bottom-nav-item"><i class="ph-duotone ph-note-pencil"></i><span>LKPD</span></a></div>
+                <div class="col"><a href="games.html" class="bottom-nav-item"><i class="ph-duotone ph-game-controller"></i><span>Game</span></a></div>
             </div>
         </div>
     </nav>
@@ -590,80 +421,6 @@
     <script src="assets/auth.js"></script>
     <script src="assets/tracker.js"></script>
     <script>
-        // 1. SINKRONISASI TAMPILAN HEADER BERDASARKAN STATUS LOGIN
-        function updateAuthUI() {
-            const guru = typeof getGuruSession === 'function' ? getGuruSession() : null;
-            const btnLogin = document.getElementById('btnOpenLoginModal');
-            const userBox = document.getElementById('loggedInUserBox');
-            const lisensiBadge = document.getElementById('statusLisensiBadge');
-
-            if (guru) {
-                btnLogin.classList.add('d-none');
-                userBox.classList.remove('d-none');
-                document.getElementById('navGuruName').textContent = guru.nama_lengkap;
-                document.getElementById('dropGuruName').textContent = guru.nama_lengkap;
-                document.getElementById('dropGuruSekolah').textContent = guru.nama_sekolah || 'Guru PAI SD Kota Banjar';
-
-                if (lisensiBadge) {
-                    lisensiBadge.innerHTML = `<i class="ph-fill ph-crown text-warning"></i> Lisensi Penuh Aktif`;
-                    lisensiBadge.classList.replace('bg-white', 'bg-success-subtle');
-                    lisensiBadge.classList.replace('text-dark', 'text-success');
-                }
-            } else {
-                btnLogin.classList.remove('d-none');
-                userBox.classList.add('d-none');
-            }
-        }
-
-        // 2. LOGIKA SUBMIT FORM LOGIN GURU
-        const formLogin = document.getElementById('formLoginGuru');
-        const alertBox = document.getElementById('loginAlertBox');
-        const alertText = document.getElementById('loginAlertText');
-        const btnSubmit = document.getElementById('btnSubmitLogin');
-        const btnLoginText = document.getElementById('btnLoginText');
-
-        formLogin.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            alertBox.classList.add('d-none');
-
-            const username = document.getElementById('inputUsername').value.trim();
-            const password = document.getElementById('inputPassword').value.trim();
-
-            if (!username || !password) return;
-
-            // State loading
-            btnSubmit.disabled = true;
-            btnLoginText.textContent = 'Memverifikasi Akun...';
-
-            try {
-                const res = await loginGuru(username, password);
-                if (res.status !== 'sukses') {
-                    alertText.textContent = res.message || 'Gagal login. Periksa kembali NIP dan Kata Sandi Anda.';
-                    alertBox.classList.remove('d-none');
-                }
-            } catch (err) {
-                alertText.textContent = 'Terjadi gangguan jaringan saat menghubungi server KKG.';
-                alertBox.classList.remove('d-none');
-            } finally {
-                btnSubmit.disabled = false;
-                btnLoginText.textContent = 'Masuk Sekarang';
-            }
-        });
-
-        // Toggle Tampilkan Password (Membantu saat mengetik di papan IFP)
-        document.getElementById('togglePasswordBtn').addEventListener('click', function() {
-            const pwdInput = document.getElementById('inputPassword');
-            const eyeIcon = document.getElementById('eyeIcon');
-            if (pwdInput.type === 'password') {
-                pwdInput.type = 'text';
-                eyeIcon.classList.replace('ph-eye', 'ph-eye-slash');
-            } else {
-                pwdInput.type = 'password';
-                eyeIcon.classList.replace('ph-eye-slash', 'ph-eye');
-            }
-        });
-
-        // 3. DATA KARTU KELAS
         const daftarKelas = [
             { kelas: 1, fase: "Fase A", tema: "Pondasi Iman & Huruf Hijaiah", gradasiClass: "grad-kelas-1", bgImage: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=75" },
             { kelas: 2, fase: "Fase A", tema: "Akhlak Terpuji & Salat Fardu", gradasiClass: "grad-kelas-2", bgImage: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=75" },
@@ -773,8 +530,6 @@
             if (url && url !== '#') window.location.href = url;
         }
 
-        // Jalankan inisialisasi
-        updateAuthUI();
         loadMateriJSON();
         renderKelasCards();
     </script>

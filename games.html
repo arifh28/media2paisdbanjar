@@ -11,7 +11,7 @@
 </head>
 <body>
 
-    <!-- NAVBAR ATAS (MENU IFP) -->
+    <!-- NAVBAR ATAS (MENU IFP + HEADER LOGIN) -->
     <nav class="top-navbar py-2">
         <div class="container d-flex align-items-center justify-content-between">
             <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
@@ -28,6 +28,9 @@
                 <a href="lkpd.html" class="ifp-nav-link"><i class="ph-duotone ph-note-pencil"></i> LKPD</a>
                 <a href="games.html" class="ifp-nav-link active"><i class="ph-duotone ph-game-controller"></i> Game</a>
             </div>
+
+            <!-- Area Status Login Otomatis -->
+            <div class="d-flex align-items-center gap-2" id="authHeaderArea"></div>
         </div>
     </nav>
 
@@ -44,13 +47,13 @@
 
         <!-- Filter Kelas -->
         <div class="kelas-filter-scroll mb-4">
-            <button class="btn-filter-kelas active" onclick="filterGame(0, this)">Semua Game</button>
-            <button class="btn-filter-kelas" onclick="filterGame(1, this)">Kelas 1</button>
-            <button class="btn-filter-kelas" onclick="filterGame(2, this)">Kelas 2</button>
-            <button class="btn-filter-kelas" onclick="filterGame(3, this)">Kelas 3</button>
-            <button class="btn-filter-kelas" onclick="filterGame(4, this)">Kelas 4</button>
-            <button class="btn-filter-kelas" onclick="filterGame(5, this)">Kelas 5</button>
-            <button class="btn-filter-kelas" onclick="filterGame(6, this)">Kelas 6</button>
+            <button class="btn-filter-kelas active" data-kelas="0" onclick="filterGame(0, this)">Semua Game</button>
+            <button class="btn-filter-kelas" data-kelas="1" onclick="filterGame(1, this)">Kelas 1</button>
+            <button class="btn-filter-kelas" data-kelas="2" onclick="filterGame(2, this)">Kelas 2</button>
+            <button class="btn-filter-kelas" data-kelas="3" onclick="filterGame(3, this)">Kelas 3</button>
+            <button class="btn-filter-kelas" data-kelas="4" onclick="filterGame(4, this)">Kelas 4</button>
+            <button class="btn-filter-kelas" data-kelas="5" onclick="filterGame(5, this)">Kelas 5</button>
+            <button class="btn-filter-kelas" data-kelas="6" onclick="filterGame(6, this)">Kelas 6</button>
         </div>
 
         <!-- Grid Game -->
@@ -77,21 +80,26 @@
         </div>
     </nav>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/auth.js"></script>
     <script src="assets/tracker.js"></script>
     <script>
         const daftarGames = [
-            { id: "game-hijaiah-k1", kelas: 1, mode: "Duel IFP & Solo", ikon: "ph-speaker-high", judul: "Tebak Suara Huruf Hijaiah", deskripsi: "Dengarkan pelafalan huruf dan sentuh kartu huruf yang tepat secepat mungkin.", url: "games/tebak-hijaiah.html" },
-            { id: "game-wudu-k2", kelas: 2, mode: "Solo / Kelas", ikon: "ph-drop", judul: "Urutkan Gerakan Wudu", deskripsi: "Susun kartu rukun dan sunah wudu dari awal hingga doa setelah wudu.", url: "games/urut-wudu.html" },
-            { id: "game-asmaulhusna-k4", kelas: 4, mode: "Duel 2 Pemain IFP", ikon: "ph-users-three", judul: "Adu Cepat Arti Asmaulhusna", deskripsi: "Dua siswa berlomba di layar IFP memasangkan Asmaulhusna dengan artinya.", url: "games/duel-asmaulhusna.html" },
-            { id: "game-tajwid-k5", kelas: 5, mode: "Duel IFP & Solo", ikon: "ph-book-bookmark", judul: "Detektif Hukum Mim Sukun", deskripsi: "Identifikasi bacaan Ikhfa Syafawi, Idgham Mimi, dan Izhar Syafawi dalam ayat.", url: "games/detektif-tajwid.html" },
-            { id: "game-sejarah-k6", kelas: 6, mode: "Kuis Petualangan", ikon: "ph-compass", judul: "Jejak Teladan Khulafaurasyidin", deskripsi: "Jawab tantangan kisah kepemimpinan Abu Bakar hingga Ali bin Abi Thalib.", url: "games/jejak-khalifah.html" }
+            { id: "game-hijaiah-k1", kelas: 1, gratis: true, mode: "Duel IFP & Solo", ikon: "ph-speaker-high", judul: "Tebak Suara Huruf Hijaiah", deskripsi: "Dengarkan pelafalan huruf dan sentuh kartu huruf yang tepat secepat mungkin.", url: "games/tebak-hijaiah.html" },
+            { id: "game-wudu-k2", kelas: 2, gratis: false, mode: "Solo / Kelas", ikon: "ph-drop", judul: "Urutkan Gerakan Wudu", deskripsi: "Susun kartu rukun dan sunah wudu dari awal hingga doa setelah wudu.", url: "games/urut-wudu.html" },
+            { id: "game-asmaulhusna-k4", kelas: 4, gratis: false, mode: "Duel 2 Pemain IFP", ikon: "ph-users-three", judul: "Adu Cepat Arti Asmaulhusna", deskripsi: "Dua siswa berlomba di layar IFP memasangkan Asmaulhusna dengan artinya.", url: "games/duel-asmaulhusna.html" },
+            { id: "game-tajwid-k5", kelas: 5, gratis: false, mode: "Duel IFP & Solo", ikon: "ph-book-bookmark", judul: "Detektif Hukum Mim Sukun", deskripsi: "Identifikasi bacaan Ikhfa Syafawi, Idgham Mimi, dan Izhar Syafawi dalam ayat.", url: "games/detektif-tajwid.html" },
+            { id: "game-sejarah-k6", kelas: 6, gratis: false, mode: "Kuis Petualangan", ikon: "ph-compass", judul: "Jejak Teladan Khulafaurasyidin", deskripsi: "Jawab tantangan kisah kepemimpinan Abu Bakar hingga Ali bin Abi Thalib.", url: "games/jejak-khalifah.html" }
         ];
 
         function renderGames(filterKelas = 0) {
             const grid = document.getElementById('gamesGrid');
+            const isPremium = isGuruPremium();
             const data = filterKelas === 0 ? daftarGames : daftarGames.filter(g => g.kelas === filterKelas);
 
-            grid.innerHTML = data.map(game => `
+            grid.innerHTML = data.map(game => {
+                const canAccess = isPremium || game.gratis;
+                return `
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="item-card">
                         <div>
@@ -109,22 +117,36 @@
                             </div>
                             <p class="small text-muted mb-3">${game.deskripsi}</p>
                         </div>
-                        <a href="${game.url}" onclick="trackClick('${game.id}', ${game.kelas})" 
-                           class="btn btn-warning text-dark fw-bold btn-sm w-100 rounded-3 py-2 shadow-sm">
-                            <i class="ph-fill ph-play-circle fs-5 align-middle"></i> Mulai Mainkan
-                        </a>
+                        ${canAccess ? `
+                            <a href="${game.url}" onclick="trackClick('${game.id}', ${game.kelas})" 
+                               class="btn btn-warning text-dark fw-bold btn-sm w-100 rounded-3 py-2 shadow-sm">
+                                <i class="ph-fill ph-play-circle fs-5 align-middle"></i> Mulai Mainkan
+                            </a>
+                        ` : `
+                            <button type="button" onclick="promptLoginGuru()" 
+                               class="btn btn-secondary btn-sm w-100 rounded-3 py-2 fw-semibold d-flex align-items-center justify-content-center gap-1">
+                                <i class="ph-bold ph-lock-key fs-5"></i> Login Guru untuk Bermain
+                            </button>
+                        `}
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
         }
 
         function filterGame(kelas, btnEl) {
             document.querySelectorAll('.btn-filter-kelas').forEach(b => b.classList.remove('active'));
-            btnEl.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
             renderGames(kelas);
         }
 
-        renderGames();
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialKelas = parseInt(urlParams.get('kelas')) || 0;
+        if (initialKelas > 0) {
+            const targetBtn = document.querySelector(`.btn-filter-kelas[data-kelas="${initialKelas}"]`);
+            filterGame(initialKelas, targetBtn);
+        } else {
+            renderGames(0);
+        }
     </script>
 </body>
 </html>

@@ -47,6 +47,39 @@ body {
     box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
 }
 
+/* ================= STYLING TOMBOL & MODAL LOGIN GLOBAL ================= */
+.login-modal-content {
+    border-radius: 22px;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(6, 78, 59, 0.28);
+}
+
+.login-modal-header {
+    background: linear-gradient(135deg, #064e3b, #059669);
+    color: white;
+    padding: 1.5rem;
+    border-bottom: 3px solid var(--gold-bright);
+}
+
+.btn-login-nav {
+    background: linear-gradient(135deg, var(--emerald-primary), #047857);
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    transition: all 0.2s ease;
+}
+
+.btn-login-nav:hover {
+    transform: translateY(-1px);
+    color: white;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+}
+
 .ifp-nav-link {
     font-weight: 600;
     color: var(--text-muted);

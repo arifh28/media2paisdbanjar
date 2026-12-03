@@ -11,7 +11,7 @@
 </head>
 <body>
 
-    <!-- NAVBAR ATAS (MENU IFP) -->
+    <!-- NAVBAR ATAS (MENU IFP + HEADER LOGIN) -->
     <nav class="top-navbar py-2">
         <div class="container d-flex align-items-center justify-content-between">
             <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
@@ -28,6 +28,9 @@
                 <a href="lkpd.html" class="ifp-nav-link active"><i class="ph-duotone ph-note-pencil"></i> LKPD</a>
                 <a href="games.html" class="ifp-nav-link"><i class="ph-duotone ph-game-controller"></i> Game</a>
             </div>
+
+            <!-- Area Status Login Otomatis -->
+            <div class="d-flex align-items-center gap-2" id="authHeaderArea"></div>
         </div>
     </nav>
 
@@ -44,13 +47,13 @@
 
         <!-- Filter Kelas -->
         <div class="kelas-filter-scroll mb-4">
-            <button class="btn-filter-kelas active" onclick="filterLKPD(0, this)">Semua Kelas</button>
-            <button class="btn-filter-kelas" onclick="filterLKPD(1, this)">Kelas 1</button>
-            <button class="btn-filter-kelas" onclick="filterLKPD(2, this)">Kelas 2</button>
-            <button class="btn-filter-kelas" onclick="filterLKPD(3, this)">Kelas 3</button>
-            <button class="btn-filter-kelas" onclick="filterLKPD(4, this)">Kelas 4</button>
-            <button class="btn-filter-kelas" onclick="filterLKPD(5, this)">Kelas 5</button>
-            <button class="btn-filter-kelas" onclick="filterLKPD(6, this)">Kelas 6</button>
+            <button class="btn-filter-kelas active" data-kelas="0" onclick="filterLKPD(0, this)">Semua Kelas</button>
+            <button class="btn-filter-kelas" data-kelas="1" onclick="filterLKPD(1, this)">Kelas 1</button>
+            <button class="btn-filter-kelas" data-kelas="2" onclick="filterLKPD(2, this)">Kelas 2</button>
+            <button class="btn-filter-kelas" data-kelas="3" onclick="filterLKPD(3, this)">Kelas 3</button>
+            <button class="btn-filter-kelas" data-kelas="4" onclick="filterLKPD(4, this)">Kelas 4</button>
+            <button class="btn-filter-kelas" data-kelas="5" onclick="filterLKPD(5, this)">Kelas 5</button>
+            <button class="btn-filter-kelas" data-kelas="6" onclick="filterLKPD(6, this)">Kelas 6</button>
         </div>
 
         <!-- Grid LKPD -->
@@ -77,23 +80,28 @@
         </div>
     </nav>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/auth.js"></script>
     <script src="assets/tracker.js"></script>
     <script>
         const daftarLKPD = [
-            { id: "lkpd-k1-b1", kelas: 1, mode: "Interaktif", bab: "Bab 1", judul: "Mencocokkan Huruf Hijaiah & Harakat", url: "lkpd/k1-bab1.html" },
-            { id: "lkpd-k2-b2", kelas: 2, mode: "PDF Cetak", bab: "Bab 2", judul: "Meneladani Asmaulhusna Al-Hafiz & Al-Wali", url: "assets/lkpd/k2-bab2.pdf" },
-            { id: "lkpd-k3-b3", kelas: 3, mode: "Interaktif", bab: "Bab 3", judul: "Urutan Tata Cara Wudu & Tayamum", url: "lkpd/k3-bab3.html" },
-            { id: "lkpd-k4-b1", kelas: 4, mode: "Interaktif", bab: "Bab 1", judul: "Pesan Pokok Q.S. Al-Hujurat Ayat 13", url: "lkpd/k4-bab1.html" },
-            { id: "lkpd-k5-b4", kelas: 5, mode: "PDF Cetak", bab: "Bab 4", judul: "Perhitungan Zakat Fitrah & Zakat Mal", url: "assets/lkpd/k5-bab4.pdf" },
-            { id: "lkpd-k6-b2", kelas: 6, mode: "Interaktif", bab: "Bab 2", judul: "Klasifikasi Makanan & Minuman Halal-Haram", url: "lkpd/k6-bab2.html" }
+            { id: "lkpd-k1-b1", kelas: 1, gratis: true, mode: "Interaktif", bab: "Bab 1", judul: "Mencocokkan Huruf Hijaiah & Harakat", url: "lkpd/k1-bab1.html" },
+            { id: "lkpd-k2-b2", kelas: 2, gratis: false, mode: "PDF Cetak", bab: "Bab 2", judul: "Meneladani Asmaulhusna Al-Hafiz & Al-Wali", url: "assets/lkpd/k2-bab2.pdf" },
+            { id: "lkpd-k3-b3", kelas: 3, gratis: false, mode: "Interaktif", bab: "Bab 3", judul: "Urutan Tata Cara Wudu & Tayamum", url: "lkpd/k3-bab3.html" },
+            { id: "lkpd-k4-b1", kelas: 4, gratis: true, mode: "Interaktif", bab: "Bab 1", judul: "Pesan Pokok Q.S. Al-Hujurat Ayat 13", url: "lkpd/k4-bab1.html" },
+            { id: "lkpd-k5-b4", kelas: 5, gratis: false, mode: "PDF Cetak", bab: "Bab 4", judul: "Perhitungan Zakat Fitrah & Zakat Mal", url: "assets/lkpd/k5-bab4.pdf" },
+            { id: "lkpd-k6-b2", kelas: 6, gratis: false, mode: "Interaktif", bab: "Bab 2", judul: "Klasifikasi Makanan & Minuman Halal-Haram", url: "lkpd/k6-bab2.html" }
         ];
 
         function renderLKPD(filterKelas = 0) {
             const grid = document.getElementById('lkpdGrid');
+            const isPremium = isGuruPremium();
             const data = filterKelas === 0 ? daftarLKPD : daftarLKPD.filter(l => l.kelas === filterKelas);
 
             grid.innerHTML = data.map(item => {
                 const isInteraktif = item.mode === "Interaktif";
+                const canAccess = isPremium || item.gratis;
+
                 return `
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="item-card">
@@ -106,10 +114,17 @@
                             </div>
                             <h3 class="h6 fw-bold mt-2 mb-3">${item.judul}</h3>
                         </div>
-                        <a href="${item.url}" onclick="trackClick('${item.id}', ${item.kelas})" 
-                           class="btn ${isInteraktif ? 'btn-success' : 'btn-outline-success'} btn-sm w-100 rounded-3 fw-semibold">
-                            ${isInteraktif ? 'Kerjakan Sekarang' : 'Buka / Cetak PDF'}
-                        </a>
+                        ${canAccess ? `
+                            <a href="${item.url}" onclick="trackClick('${item.id}', ${item.kelas})" 
+                               class="btn ${isInteraktif ? 'btn-success' : 'btn-outline-success'} btn-sm w-100 rounded-3 fw-semibold">
+                                ${isInteraktif ? 'Kerjakan Sekarang' : 'Buka / Cetak PDF'}
+                            </a>
+                        ` : `
+                            <button type="button" onclick="promptLoginGuru()" 
+                               class="btn btn-secondary btn-sm w-100 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-1">
+                                <i class="ph-bold ph-lock-key"></i> Login Guru untuk Akses
+                            </button>
+                        `}
                     </div>
                 </div>
             `}).join('');
@@ -117,11 +132,18 @@
 
         function filterLKPD(kelas, btnEl) {
             document.querySelectorAll('.btn-filter-kelas').forEach(b => b.classList.remove('active'));
-            btnEl.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
             renderLKPD(kelas);
         }
 
-        renderLKPD();
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialKelas = parseInt(urlParams.get('kelas')) || 0;
+        if (initialKelas > 0) {
+            const targetBtn = document.querySelector(`.btn-filter-kelas[data-kelas="${initialKelas}"]`);
+            filterLKPD(initialKelas, targetBtn);
+        } else {
+            renderLKPD(0);
+        }
     </script>
 </body>
 </html>
